@@ -10,7 +10,7 @@ use PHPUnit\Framework\Constraint\LogicalNot;
 use PHPUnit\Framework\ExpectationFailedException;
 
 /**
- * Assertions on rules of eugene-erg/assert, for a test case: use AssertsRules;
+ * Assertions on rules of eugene-erg/assert, for a test case that uses the trait.
  */
 trait AssertsRules
 {
