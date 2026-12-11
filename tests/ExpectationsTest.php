@@ -22,7 +22,7 @@ final class ExpectationsTest extends TestCase
 {
     public function testExpects(): void
     {
-        Expectations::register();
+        (new Expectations())->boot();
 
         // the expectations of Pest are magic: the analyser does not see them
         // @phpstan-ignore method.notFound, property.nonObject, method.nonObject
@@ -31,7 +31,7 @@ final class ExpectationsTest extends TestCase
 
     public function testListsEveryViolation(): void
     {
-        Expectations::register();
+        (new Expectations())->boot();
 
         try {
             // @phpstan-ignore method.notFound
