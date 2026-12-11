@@ -22,8 +22,6 @@ final class ExpectationsTest extends TestCase
 {
     public function testExpects(): void
     {
-        (new Expectations())->boot();
-
         // the expectations of Pest are magic: the analyser does not see them
         // @phpstan-ignore method.notFound, property.nonObject, method.nonObject
         expect(['id' => 'a'])->toMatchRule(self::rule())->not->toMatchRule(Assert::key('id')->isInteger());
@@ -31,8 +29,6 @@ final class ExpectationsTest extends TestCase
 
     public function testListsEveryViolation(): void
     {
-        (new Expectations())->boot();
-
         try {
             // @phpstan-ignore method.notFound
             expect(['id' => 1])->toMatchRule(self::rule(), 'An order.');

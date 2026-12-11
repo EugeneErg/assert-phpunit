@@ -37,7 +37,7 @@ final class OrderApiTest extends TestCase
 
 ## Pest
 
-A plugin of Pest, booted by Pest itself:
+Added by itself where Pest is installed:
 
 ```php
 expect($response->json())->toMatchRule(Assert::attributes(OrderResponse::class));

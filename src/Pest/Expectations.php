@@ -6,25 +6,27 @@ namespace EugeneErg\AssertPhpUnit\Pest;
 
 use EugeneErg\Assert\Rule;
 use EugeneErg\AssertPhpUnit\Matches;
-use Override;
-use Pest\Contracts\Plugins\Bootable;
 use Pest\Expectation;
 use PHPUnit\Framework\Assert;
 
 /**
- * The expectation of Pest: expect($response->json())->toMatchRule($rule); ->not->toMatchRule() works too.
- * A plugin of Pest: Pest boots it by itself, from "extra.pest.plugins" of composer.json.
+ * The expectations this package adds to Pest; src/register.php adds them when Pest is installed.
  */
-final class Expectations implements Bootable
+final class Expectations
 {
-    #[Override]
-    public function boot(): void
+    /**
+     * expect($response->json())->toMatchRule($rule); ->not->toMatchRule() works too.
+     *
+     * @template T
+     *
+     * @param Expectation<T> $expectation
+     *
+     * @return Expectation<T>
+     */
+    public static function toMatchRule(Expectation $expectation, Rule $rule, string $message = ''): Expectation
     {
-        (new Expectation(null))->extend('toMatchRule', function (Rule $rule, string $message = ''): mixed {
-            // Pest binds the closure to the expectation
-            Assert::assertThat($this->value, new Matches($rule), $message);
+        Assert::assertThat($expectation->value, new Matches($rule), $message);
 
-            return $this;
-        });
+        return $expectation;
     }
 }

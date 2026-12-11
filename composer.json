@@ -26,7 +26,8 @@
     "autoload": {
         "psr-4": {
             "EugeneErg\\AssertPhpUnit\\": "src/"
-        }
+        },
+        "files": ["src/register.php"]
     },
     "autoload-dev": {
         "psr-4": {
@@ -40,11 +41,6 @@
             "phpstan/extension-installer": true
         },
         "sort-packages": true
-    },
-    "extra": {
-        "pest": {
-            "plugins": ["EugeneErg\\AssertPhpUnit\\Pest\\Expectations"]
-        }
     },
     "scripts": {
         "cs": "php-cs-fixer fix --dry-run --diff",
