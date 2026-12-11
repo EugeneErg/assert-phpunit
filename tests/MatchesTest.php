@@ -7,7 +7,7 @@ namespace EugeneErg\AssertPhpUnit\Tests;
 use EugeneErg\Assert\Assert;
 use EugeneErg\Assert\Rule;
 use EugeneErg\AssertPhpUnit\Matches;
-use EugeneErg\AssertPhpUnit\Tests\Fixtures\Asserting;
+use EugeneErg\AssertPhpUnit\Assertions;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\ExpectationFailedException;
@@ -17,19 +17,19 @@ use PHPUnit\Framework\TestCase;
  * @internal
  */
 #[CoversClass(Matches::class)]
-#[CoversClass(Asserting::class)]
+#[CoversClass(Assertions::class)]
 final class MatchesTest extends TestCase
 {
     public function testPasses(): void
     {
-        Asserting::assertMatchesRule(self::order(), ['id' => 'a', 'qty' => 1]);
+        Assertions::assertMatchesRule(self::order(), ['id' => 'a', 'qty' => 1]);
         self::assertThat(['id' => 'a', 'qty' => 1], Matches::rule(self::order()));
     }
 
     public function testListsEveryViolation(): void
     {
         try {
-            Asserting::assertMatchesRule(self::order(), ['id' => 1, 'qty' => 0], 'An order.');
+            Assertions::assertMatchesRule(self::order(), ['id' => 1, 'qty' => 0], 'An order.');
         } catch (ExpectationFailedException $exception) {
             self::assertSame(
                 "An order.\nFailed asserting that the value matches the rule.\n- id must be of type string, int given\n- qty must be greater than 0",
@@ -44,10 +44,10 @@ final class MatchesTest extends TestCase
 
     public function testNegated(): void
     {
-        Asserting::assertNotMatchesRule(self::order(), ['id' => 1, 'qty' => 1]);
+        Assertions::assertNotMatchesRule(self::order(), ['id' => 1, 'qty' => 1]);
 
         try {
-            Asserting::assertNotMatchesRule(self::order(), ['id' => 'a', 'qty' => 1], 'Not an order.');
+            Assertions::assertNotMatchesRule(self::order(), ['id' => 'a', 'qty' => 1], 'Not an order.');
         } catch (ExpectationFailedException $exception) {
             self::assertSame("Not an order.\nFailed asserting that the value does not match the rule.", $exception->getMessage());
 

@@ -29,7 +29,7 @@ final class OrderApiTest extends TestCase
         self::assertMatchesRule(Assert::attributes(OrderResponse::class), $response->json());
         self::assertNotMatchesRule(Assert::key('error')->exists(), $response->json());
 
-        // or the constraint itself
+        // or without the trait: Assertions::assertMatchesRule(...); or the constraint itself
         self::assertThat($response->json(), Matches::rule(Assert::attributes(OrderResponse::class)));
     }
 }
