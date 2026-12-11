@@ -24,11 +24,10 @@ final class Expectations
         }
 
         (new Expectation(null))->extend('toMatchRule', function (Rule $rule, string $message = ''): mixed {
-            /** @var Expectation<mixed> $expectation Pest binds the closure to the expectation */
-            $expectation = $this;
-            Assert::assertThat($expectation->value, new Matches($rule), $message);
+            // Pest binds the closure to the expectation
+            Assert::assertThat($this->value, new Matches($rule), $message);
 
-            return $expectation;
+            return $this;
         });
     }
 }

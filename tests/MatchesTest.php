@@ -64,7 +64,7 @@ final class MatchesTest extends TestCase
     public function testRemembersTheLastValue(mixed $first, mixed $second, array $lines): void
     {
         $matches = Matches::rule(self::order());
-        $matches->evaluate($first, returnResult: true);
+        $matches->evaluate($first, '', true);
 
         try {
             $matches->evaluate($second);

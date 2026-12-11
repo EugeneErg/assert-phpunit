@@ -24,6 +24,8 @@ final class ExpectationsTest extends TestCase
     {
         Expectations::register();
 
+        // the expectations of Pest are magic: the analyser does not see them
+        // @phpstan-ignore method.notFound, property.nonObject, method.nonObject
         expect(['id' => 'a'])->toMatchRule(self::rule())->not->toMatchRule(Assert::key('id')->isInteger());
     }
 
@@ -32,6 +34,7 @@ final class ExpectationsTest extends TestCase
         Expectations::register();
 
         try {
+            // @phpstan-ignore method.notFound
             expect(['id' => 1])->toMatchRule(self::rule(), 'An order.');
         } catch (ExpectationFailedException $exception) {
             self::assertSame("An order.\nFailed asserting that the value matches the rule.\n- id must be of type string, int given", $exception->getMessage());
