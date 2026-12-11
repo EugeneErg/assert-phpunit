@@ -23,7 +23,7 @@ final class Expectations
             return;
         }
 
-        Expectation::extend('toMatchRule', function (Rule $rule, string $message = ''): mixed {
+        (new Expectation(null))->extend('toMatchRule', function (Rule $rule, string $message = ''): mixed {
             /** @var Expectation<mixed> $this */
             Assert::assertThat($this->value, new Matches($rule), $message);
 
