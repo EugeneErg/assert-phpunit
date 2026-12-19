@@ -96,6 +96,6 @@ final class MatchesTest extends TestCase
 
     private static function order(): Rule
     {
-        return Assert::all(Assert::key('id')->isString(), Assert::key('qty')->isInteger()->positive());
+        return Assert::all(Assert::key('id')->isString(), Assert::key('qty')->isInt()->positive());
     }
 }
