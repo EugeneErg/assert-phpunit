@@ -2,7 +2,13 @@
     "name": "eugene-erg/assert-phpunit",
     "description": "Rules of eugene-erg/assert as assertions of PHPUnit and expectations of Pest: a failure lists every violation",
     "type": "library",
+    "homepage": "https://eugeneerg.github.io/docs/assert/packages/phpunit",
     "license": "MIT",
+    "support": {
+        "docs": "https://eugeneerg.github.io/docs/assert/packages/phpunit",
+        "issues": "https://github.com/EugeneErg/assert-phpunit/issues",
+        "source": "https://github.com/EugeneErg/assert-phpunit"
+    },
     "keywords": [
         "validation",
         "assert",
@@ -13,7 +19,7 @@
     ],
     "require": {
         "php": "^8.3",
-        "eugene-erg/assert": "^0.22 || ^0.23 || ^0.24",
+        "eugene-erg/assert": "^0.24 || ^1.0",
         "phpunit/phpunit": "^11.5 || ^12.0"
     },
     "require-dev": {

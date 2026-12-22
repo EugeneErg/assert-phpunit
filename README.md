@@ -57,3 +57,7 @@ expect($response->json())->toMatchRule($rule);
 ## Development
 
 `composer check` runs the code style, PHPStan (max, strict), the tests and the mutation testing (100%).
+
+## License
+
+[MIT](LICENSE)
